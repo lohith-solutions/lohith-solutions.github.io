@@ -1458,16 +1458,16 @@
     if (val('q-honey')) return;
 
     var payload = {
+      'access_key': 'ef2ba0fe-2e04-4acf-9a66-ecd3f61aff28',
+      'subject': 'New quotation request — Lohith Solutions',
+      'from_name': 'Lohith Solutions Website',
       'Name': name,
-      'Phone': phone,
+      'Phone / WhatsApp': phone,
+      'Email': email || 'Not provided',
+      'Organisation': org || 'Not provided',
       'Service needed': service,
-      'Project brief': brief,
-      '_subject': 'New quotation request — Lohith Solutions',
-      '_template': 'table',
-      '_captcha': 'false'
+      'Project brief': brief
     };
-    if (email) { payload['Email'] = email; payload['_replyto'] = email; }
-    if (org) payload['Organisation'] = org;
 
     quoteSending = true;
     quoteSubmit.disabled = true;
@@ -1478,7 +1478,7 @@
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
 
-    fetch('https://formsubmit.co/ajax/jollyrogerofcl@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
